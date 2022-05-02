@@ -3,7 +3,7 @@ Time for some hate!
 
 (I still love Rust, but I need an archive for the things I don't like about it)
 
-## Inconsistent use of primitives
+## Primitives are not really primitive
 Why is `bool` not an `enum Bool { False, True }`?
 Why is `str` not a `struct Str([u8]);`?
 
