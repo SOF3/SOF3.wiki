@@ -3,6 +3,8 @@ Time for some hate!
 
 (I still love Rust, but I need an archive for the things I don't like about it)
 
+(Title is inspired by http://phpsadness.com/)
+
 ## Primitives are not really primitive
 [Why is `bool` not an `enum Bool { False, True }`?](https://github.com/rust-lang/rfcs/issues/348)
 [Why is `str` not a `struct Str([u8]);`?](https://github.com/rust-lang/rfcs/issues/2692)
