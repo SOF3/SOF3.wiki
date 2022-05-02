@@ -5,6 +5,8 @@ Time for some hate!
 
 (Title is inspired by http://phpsadness.com/)
 
+(Some of these are unpopular opinions, quite many people think differently)
+
 ## Standard library
 ### Primitives
 #### Primitives are not really primitive
