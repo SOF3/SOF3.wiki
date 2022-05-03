@@ -144,3 +144,48 @@ println!("mutex is unlocked here because `_guard` is dropped");
 
 Fortunately, this is usually not a problem, because it is rare to acquire an unused RAII object
 (although it is still used in some rare occasions).
+
+## Testing
+### Difficulty to unit test procedural macros
+Procedural macros are typically tested in the form of integration tests,
+where the user writes example code to use the procedural macro
+and check if it compiles correctly.
+However, this means the whole program is tested together,
+and breaking any single part would cause all tests to fail.
+This is particularly troublesome when errors caused by macro output are hard to debug.
+
+It doesn't make sense to unit test particular functions that generate `TokenStream` output,
+because that would imply writing test cases that repeat every token in the generated output,
+and modifying or even reformatting (e.g. adding trailing commas) any part of the output
+would require updating all unit tests.
+We want to unit test the logic to ensure that
+each unit contributes what it is expected to contribute,
+not to unit test the exact shape of the generated code.
+
+Another option is to have `#[cfg(test)] #[proc_macro*] pub fn` macros that expose the internal functions,
+but this suffers from two problems.
+Firstly, this involves additional code to parse an additional TokenStream to serve as the input arguments,
+and sometimes inapplicable when the macro generates a special, incomplete part of the syntax tree
+like match arms, struct fields, trait bounds, other non-item non-statement ASTs,
+or a combination of multiple ASTs (e.g. multiple non-exhaustive match arms).
+Secondly, this only works when the integration test is located in the same package as the procedural macro.
+This is often not the case when the procedural macro references some code in another closely coupled crate,
+e.g. `derive@serde_derive::Deserialize` depends on `trait@serde::Deserialize`.
+This can be solved by setting a dependent as a dev-dependency,
+but such a solution would not be scalable.
+
+### Inflexible panic tests
+Unit tests currently allow `#[should_panic]` to assert that a unit test should panic.
+`#[should_panic(expected = "substring")]` additionally asserts that the panic message must contain `substring`.
+This is not ideal for two reasons.
+Firstly, substrings may not be safe as some parts of the panic message remain untested.
+Secondly, the panic message is an implementation detail of the panic but not the subject to be tested.
+The goal is to test that a certain code panics for a known reason, not to test what it shows to the user.
+For example, `panic!("Cannot insert entry into string map because {:?} is not one of String or &'static str", ty)`,
+where `ty: std::any::TypeId`, cannot be tested properly,
+because we cannot make sure that both `insert entry into the string map`
+and `is not one of String or &'static str` appear in the panic message
+since `TypeId as fmt::Debug` has inconsistent output
+(which is perfectly fine because it should not be relied on).
+This also means we cannot test which `TypeId` the panic involves
+(although a crate like this should probably attempt to take the `any::type_name` for slightly more consistent output).
