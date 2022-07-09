@@ -31,6 +31,13 @@ from the standard library documentation.
 To solve this problem, I published the [xias](https://docs.rs/xias) crate,
 which exposes a blanket impl on primitive types to facilitate explicitly explained conversions.
 
+### Collections
+#### `.len()` and `.is_empty()`
+Clippy [recommends](https://rust-lang.github.io/rust-clippy/master/index.html#len_without_is_empty)
+that types implementing `.len()` should also implement `.is_empty()`.
+This much sounds like `.clone()` and `.clone_from()`, which should use a default trait impl.
+Why wasn't `.len()` a trait anyway?
+
 ## General syntax
 ### Operators
 #### The `!` operator
