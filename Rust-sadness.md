@@ -1,11 +1,10 @@
-I have presented too much Rust fandom in the past.
+I have presented too much Rust enthusiasm in the past.
 Time for some hate!
 
-(I still love Rust, but I need an archive for the things I am sad about it)
-
-(Title is inspired by http://phpsadness.com/)
-
-(Some of these are unpopular opinions, quite many people think differently)
+- I still love Rust, but I need an archive for the things I am sad about it
+- Title is inspired by http://phpsadness.com/
+- Some of these are unpopular opinions, quite many people think differently
+- There are many other other problems with Rust, and there are many brilliant people volunteering to improve on them. I am only including things that cannot be fixed or are unlikely to be worked on
 
 ## Standard library
 ### Primitives
@@ -151,6 +150,28 @@ println!("mutex is unlocked here because `_guard` is dropped");
 
 Fortunately, this is usually not a problem, because it is rare to acquire an unused RAII object
 (although it is still used in some rare occasions).
+
+## Type system
+### Unclear variance of type parameters
+The variance of a type parameter depends on how it is used in a struct. For example, `A` and `B` in the following struct have difference variance:
+
+```rust
+struct Foo<A, B> {
+  covariant: Box<A>,
+  contravariant: fn(B),
+}
+```
+
+However, neither the signature nor rustdoc documents this variance,
+and this is sometimes very difficult to locate
+when the type parameter is actually used as type parameters for other types,
+all behind private fields.
+
+Fortunately, variance is rarely a problem in Rust since most types cannot be subtyped
+unless they contain references with lifetimes.
+But this can get really confusing when writing complex structs with deeply nested lifetimes,
+such as writing a serde schema that borrows the deserialization source.
+In fact, this is exactly the case I discovered this behavior the first time.
 
 ## Testing
 ### Difficulty to unit test procedural macros
