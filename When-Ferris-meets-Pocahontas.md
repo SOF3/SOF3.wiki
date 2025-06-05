@@ -22,7 +22,7 @@ And for once never wonder if they're const
 
 crate::async and crate::blocking are my brothers 
 The Mutex and the RefCell are my friends
-And we are all Pin<Box>Ed to one another
+And we are all Pin<Box>ed to one another
 In a loop, in recursions, that crashed rustc
 
 How far will this error bubble
