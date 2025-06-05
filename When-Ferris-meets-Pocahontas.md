@@ -13,30 +13,31 @@ You'll unwind so much that you'd just abort
 
 [unsafe]
 Have you ever heard miri cry to exposed pointers
-Or asked which personality eh wants
+Or asked which personality EH wants
 Can you sing with all the keywords in a function
 Can you paint with all the colors of the crab
 Can you paint with all the colors of the crab
 
 [const]
-Come stabilize all const functions in std
-Come taste the ICE at compile time
-Come float div for all target architectures
-And for once never wonder if they're const
+Come stabilize all const fns in libstd
+Come taste the ICE at consteval
+Come float div for each target architecture
+And for once never wonder if it's const
 
 [async + Send + Sync]
 crate::async and crate::blocking are my brothers 
 The Mutex and the RefCell are my friends
-And we are all Pin<Box>ed to one another
+And we are all Pin-Boxed to one another
 In a loop, in recursions, that crashed rustc
 
 [try]
 How far will this error bubble
 If you return it, you will never know
+
 And you'll never hear miri cry to your new UBs
-For whether it's for test or production
-We must sing with all the keywords in a function
-We must paint with all the colors of the crab
+For whether it's for release or debug
+We need to sing with all the keywords in a function
+We need to paint with all the colors of the crab
 
 You can code in Rust and still
 All you code will rust until
