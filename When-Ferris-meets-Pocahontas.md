@@ -7,7 +7,7 @@ Has a provenance, has mutability
 You think the only panics that can panic 
 Are the panics which you unwrapped yourself
 But if you read the code of someone's library
-You'll unwind things you thought you'd just abort
+You'll unwind so much that you'd just abort
 
 Have you ever heard miri cry to exposed pointers
 Or asked which personality eh wants
