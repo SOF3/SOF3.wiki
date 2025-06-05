@@ -2,10 +2,10 @@
 You think you own whatever pointer you get
 The RAM is just a dead thing you can write
 But I know every ref and cell and pointer
-Has a mutability, has provenance
+Has a provenance, has mutability
 
 You think the only panics that can panic 
-Are the panics which you unwrapped by yourself
+Are the panics which you unwrapped yourself
 But if you read the code of someone's library
 You'll unwind things you thought you'd just abort
 
@@ -20,7 +20,7 @@ Come taste the ICE at compile time
 Come float div for all target architectures
 And for once never wonder if they're const
 
-The async and the blocking are my brothers 
+crate::async and crate::blocking are my brothers 
 The Mutex and the RefCell are my friends
 And we are all Pin<Box>Ed to one another
 In a loop, in recursions, that crashed rustc
