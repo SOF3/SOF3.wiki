@@ -1,3 +1,5 @@
+A parody of *Colors of the Wind* from Pocahontas.
+
 ```
 [mut]
 You think you own whatever pointer you have
@@ -25,14 +27,14 @@ Come float div for each target architecture
 And for once never wonder if it's const
 
 [async + Send + Sync]
-crate::async and crate::blocking are my brothers 
-The Mutex and the RefCell are my friends
-And we are all Pin-Boxed to one another
-In a loop, in recursions, that crashed rustc
+crate::async and crate::blocking are like brothers 
+The Mutex and the RefCell are like friends
+But yet maintaining both is such a bother
+In a Pin<Box>, recursively crashed rustc
 
 [try]
 How far will this error bubble
-If you return it, then you'll never know
+If you unwrap it, then you'll never know
 
 And you'll never hear miri cry to your new UBs
 For whether it's for debug or release
