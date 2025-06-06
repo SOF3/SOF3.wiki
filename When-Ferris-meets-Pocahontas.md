@@ -1,6 +1,6 @@
 ```
 [mut]
-You think you own whatever pointer you get
+You think you own whatever pointer you have
 The RAM is just a dead thing you can write
 But I know every ref and cell and pointer
 Has a lifetime, an owner, a provenance
