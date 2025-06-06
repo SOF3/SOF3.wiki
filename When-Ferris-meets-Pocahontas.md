@@ -3,16 +3,16 @@
 You think you own whatever pointer you get
 The RAM is just a dead thing you can write
 But I know every ref and cell and pointer
-Has a provenance, has mutability
+Has a lifetime, an owner, a provenance
 
 [noexcept]
 You think the only panics that can panic 
 Are the panics which you unwrapped yourself
-But if you read the code of someone's library
-You'll unwind so much that you'd just abort
+But if you read the source code of a library
+You'll unwind so much that you wished just aborts
 
 [unsafe]
-Have you ever heard miri cry to exposed pointers
+Have you ever heard miri cry to your pointer casts
 Or asked which personality EH wants
 Can you sing with all the keywords in a function
 Can you paint with all the colors of the crab
@@ -32,10 +32,10 @@ In a loop, in recursions, that crashed rustc
 
 [try]
 How far will this error bubble
-If you return it, you will never know
+If you return it, then you'll never know
 
 And you'll never hear miri cry to your new UBs
-For whether it's for release or debug
+For whether it's for debug or release
 We need to sing with all the keywords in a function
 We need to paint with all the colors of the crab
 
