@@ -35,11 +35,11 @@ crate::async and crate::blocking are like brothers
 - How far will this error bubble
 - If you unwrap it, then you'll never know
 
+## reprise
 - And you'll never hear miri cry to your new UBs
 - For whether it's for debug or release
 - We need to sing with all the keywords in a function
 - We need to paint with all the colors of the crab
-
 - You can code in Rust and still
 - All you code will rust until
 - You can paint with all the colors of the crab
