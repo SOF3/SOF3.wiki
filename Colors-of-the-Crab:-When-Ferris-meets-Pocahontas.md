@@ -26,7 +26,7 @@
 - And for once never wonder if it's const
 
 ## async + Send + Sync
-crate::async and crate::blocking are like brothers
+- crate::async and crate::blocking are like brothers
 - The Mutex and the RefCell are like friends
 - But yet maintaining both is such a bother
 - In a Pin<Box>, recursively crashed rustc
