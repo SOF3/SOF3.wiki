@@ -43,6 +43,6 @@ crate::async and crate::blocking are like brothers
 - You can code in Rust and still
 - All you code will rust until
 - You can paint with all the colors of the crab
-```
+
 
 See [[The Colorful Rust]] for an (incomplete) more elaborate discussion on each topic.
